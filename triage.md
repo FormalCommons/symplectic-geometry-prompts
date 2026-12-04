@@ -67,6 +67,25 @@ pull request or the issue itself says that this work must come first.
 For a pull request that closes no issue, is a draft, or is labelled
 `needs-human`, add no blocker either.
 
+A blocked issue waits as long as the pull request lives, which can be
+hours. So for two kinds of shared file add no blocker:
+
+- A file shared with a pull request that cleans up across many files
+  and changes no name or statement (imports, formatting). Such a pull
+  request shares files with most issues, and a conflict in a line of
+  imports costs less than the wait.
+- A design file (`DESIGN.md`, `design/`), which most pull requests
+  correct by a line or two, unless the pull request changes the
+  paragraphs or rows that the issue would change. See what pull request
+  `N` changes in the file `PATH` with
+
+  ```
+  gh api repos/{{.Repo}}/pulls/N/files --paginate --jq '.[] | select(.filename == "PATH") | .patch // "no patch: \(.status), \(.changes) lines changed"'
+  ```
+
+In both cases still add the blocker for something the issue needs from
+the pull request.
+
 If the issue is labelled `close-proposed`, an agent says it needs no
 change. Check its reasons, in the comments, against the repository.
 
