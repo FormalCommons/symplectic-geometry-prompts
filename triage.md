@@ -34,13 +34,13 @@ needed after that merge.
   `--reason duplicate` with a comment that names the other issue.
 
 Before you remove the label from an issue you keep, check whether it
-would change a part of a file that an open pull request also changes, or
-needs something that only an open pull request has. Two changes to one
-part of a file conflict: the one merged second leaves the merge queue,
-and needs a fix and another review. And an issue is worked as soon as its
-label is gone, so one that needs code not yet merged costs a job that can
-do nothing. List the open pull requests with the files they change and
-the issues they close:
+would change a file that an open pull request also changes, or needs
+something that only an open pull request has. Two changes to one file can
+conflict: the one merged second leaves the merge queue, and needs a fix
+and another review. And an issue is worked as soon as its label is gone,
+so one that needs code not yet merged costs a job that can do nothing.
+List the open pull requests with the files they change and the issues
+they close:
 
 ```
 gh pr list -R {{.Repo}} --state open -L 200 --json number,isDraft,labels,files,closingIssuesReferences --jq '.[] | {number, isDraft, labels: [.labels[].name], closes: [.closingIssuesReferences[].number], files: [.files[].path]}'
@@ -51,28 +51,11 @@ a declaration or changes its statement, the files that use that
 declaration (grep a clone). If you cannot tell which files it would
 change, add no blocker for them.
 
-A shared file is a reason to wait only if the pull request changes the
-part of it that the issue would change: the same declarations, or the
-same passage of a design. Changes to different parts of a file merge
-without a conflict, and a blocked issue waits as long as the pull request
-lives, which can be hours. See what pull request `N` changes in the file
-`PATH` with
-
-```
-gh api repos/{{.Repo}}/pulls/N/files --paginate --jq '.[] | select(.filename == "PATH") | .patch'
-```
-
-It is no reason where the pull request touches the file only in its
-imports, or in a line or two away from the issue's part. And it is never
-one for a pull request that cleans up across many files (imports, names,
-style): other work does not wait for a clean-up, which resolves its
-conflicts when it merges the base branch.
-
-If one of the pull requests changes one of those files in this way, or
-has what the issue needs, mark the issue as blocked by each issue that
-pull request closes, unless it already is, so that it waits for the
-merge, and name the pull request in your comment. With `B` the number of
-an issue that the pull request closes:
+If one of the pull requests changes one of those files, or has what the
+issue needs, mark the issue as blocked by each issue that pull request
+closes, unless it already is, so that it waits for the merge, and name
+the pull request in your comment. With `B` the number of an issue that
+the pull request closes:
 
 ```
 gh api -X POST repos/{{.Repo}}/issues/{{.Number}}/dependencies/blocked_by -F issue_id="$(gh api repos/{{.Repo}}/issues/B --jq .id)"
@@ -83,6 +66,24 @@ issue blocks an issue it closes (`blocking`, above), or a review of the
 pull request or the issue itself says that this work must come first.
 For a pull request that closes no issue, is a draft, or is labelled
 `needs-human`, add no blocker either.
+
+A blocked issue waits as long as the pull request lives, which can be
+hours. So for two kinds of shared file add no blocker:
+
+- A file shared with a pull request that cleans up across many files
+  (imports, style). Such a pull request shares files with most issues,
+  and a conflict in a line of imports costs less than the wait.
+- A design file (`DESIGN.md`, `design/`), which most pull requests
+  correct by a line or two, unless the pull request rewrites the
+  paragraphs or rows that the issue would rewrite. See what pull request
+  `N` changes in the file `PATH` with
+
+  ```
+  gh api repos/{{.Repo}}/pulls/N/files --paginate --jq '.[] | select(.filename == "PATH") | .patch // "no patch: \(.status), \(.changes) lines changed"'
+  ```
+
+A blocker for something the issue needs from the pull request stays in
+both cases.
 
 If the issue is labelled `close-proposed`, an agent says it needs no
 change. Check its reasons, in the comments, against the repository.
