@@ -17,6 +17,9 @@ Build it as `AGENTS.md` says: every command under *Building* there, in
 order, ending with `lake build --wfail`. The subagents check statements
 against this build of the pull request's head.
 
+A review does not wait for CI, so the head may not build. If it does not,
+request changes with the error, as the one finding, and stop there.
+
 ## After an approval, only a merge of the base branch
 
 Look at the latest review by `formalcommons-reviewer[bot]`, the account
@@ -228,6 +231,12 @@ suggestion in an approved review, so:
   agent who splits an issue along the design carries the rest into the
   issues it creates.
 - **Leave out** the rest, such as matters of taste.
+
+Before you submit, check that the pull request's head is still the commit
+you built (`gh pr view {{.Number}} --json headRefOid --jq .headRefOid`
+gives the output of `git rev-parse HEAD`). If it has moved, submit nothing
+and stop: a review counts for the head at the time it is submitted, and
+the next review job takes the new head.
 
 Then submit exactly one review:
 
