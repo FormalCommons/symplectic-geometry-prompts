@@ -52,13 +52,13 @@ mathematics, a statement weaker than it claims, duplicated API, a misleading
 interface, misplaced material, an unstable proof, missing credit, or text
 copied from the atlas. Do not report matters of taste.
 
-CI passed before this review: the build, with every warning an error, so
-no `sorry`; the source check, which rejects forbidden commands, `axiom`
-declarations, imports of a whole library, and file headers of the wrong
-form (not whose names they have); and the setup check, which keeps the
-setup files in step with Tau Ceti. Do not report what they enforce, but do
-not take a green build as proof that the
-pull request is right.
+CI checks every commit, and nothing merges before it has passed: the
+build, with every warning an error, so no `sorry`; the source check, which
+rejects forbidden commands, `axiom` declarations, imports of a whole
+library, and file headers of the wrong form (not whose names they have);
+and the setup check, which keeps the setup files in step with Tau Ceti. It
+may still be running during this review. Do not report what it enforces,
+but do not take a green build as proof that the pull request is right.
 
 Once you find a defect worth reporting, find every other instance of it in
 the pull request and list them all.
