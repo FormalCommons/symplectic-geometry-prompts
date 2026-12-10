@@ -5,8 +5,13 @@
   that is the claim's content, no placeholder, no new predicate without a
   theorem that uses it or an example. A milestone has the atlas's
   hypotheses and conclusion, under the library's conventions, or
-  `ERRATA.md` records the error as `AGENTS.md` says. Main theorems use only
-  the standard axioms.
+  `ERRATA.md` records the error as `AGENTS.md` says. `ERRATA.md` also has
+  each entry that `AGENTS.md` asks for in *Differences from the plan and
+  its sources*, and a docstring that credits a result of a source says how
+  the theorem differs from it. If you add a milestone's theorem or change
+  its statement, the description says in which copy you read each result
+  that the atlas cites, or the source's key is under **Sources not read**
+  in `ERRATA.md`. Main theorems use only the standard axioms.
 - **Not a duplicate.** You searched Mathlib, Tau Ceti and this library for
   each new declaration and for the steps of each long proof, including the
   declarations that the atlas page's correspondence list names, and the

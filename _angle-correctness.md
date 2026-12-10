@@ -29,7 +29,19 @@ tried and failed.
   conclusion, in its generality or more, up to the conventions above. If it
   is weaker or different, `ERRATA.md` must record the error as `AGENTS.md`
   says, with a counterexample for each change, unless the atlas already
-  notes it; check that the error is real.
+  notes it; check that the error is real. One case is not a weaker
+  milestone: where the atlas's wording admits a weaker reading and the
+  source's, and the theorem proves the weaker one, an entry of kind
+  `difference` that says so is enough.
+- **Sources.** A theorem can match its milestone and still say less than
+  the result of a source that it credits. `ERRATA.md` must have each entry
+  that `AGENTS.md` asks for in *Differences from the plan and its sources*,
+  of kind `difference` or `reported error`; and where a docstring credits
+  a result of a source from which the theorem differs, it says how. Where
+  the pull request adds a milestone's theorem or changes its statement, or
+  a design states one, the description says in which copy each result that
+  the atlas cites was read: read it there yourself and compare. A source is
+  under **Sources not read** in `ERRATA.md` only as `AGENTS.md` says there.
 - **Content moved into hypotheses.** Hypotheses too weak for the claim, or a
   hypothesis that is the claim's real content; a new structure that turns
   later theorems into assumptions instead of consequences.
@@ -53,11 +65,16 @@ not commit, under `/tmp`, run with `lake env lean`: only `propext`,
 
 ### Errata
 
-A pull request that adds or changes an entry in `ERRATA.md` is yours: check
+A pull request that adds or changes an entry in `ERRATA.md` is yours. For an
+entry of kind `error`, check
 that the error is real, that each change to a statement has a counterexample,
 that the file has no entry for that error yet, and, for an entry marked
 **Unresolved**, that its evidence holds and its routes were really tried. A pull request that only adds an unresolved entry,
-and is `Part of` its issue, need not do the issue.
+and is `Part of` its issue, need not do the issue. An entry of kind
+`difference` or `reported error` claims no error: check that what it says
+of the library and of the source is true, that it says what it was compared
+with, and that it does not stand in for the entry of kind `error` that a
+weaker milestone needs.
 
 ### Missing prerequisites
 
@@ -72,12 +89,14 @@ that it must come first as its own work.
 - `block` on a mis-formalized, vacuous or placeholder statement; content
   moved into hypotheses; a milestone weaker than or different from the
   atlas's with no record of the error as `AGENTS.md` asks; a faked
-  prerequisite that does not fit in the pull request; or an entry in
-  `ERRATA.md` whose error is not real or is already recorded. When blocking on doubt, name the
+  prerequisite that does not fit in the pull request; or an entry of kind
+  `error` in `ERRATA.md` whose error is not real or is already recorded as one. When blocking on doubt, name the
   statement, the suspected mismatch, and the check or source that failed to
   settle it.
 - `request changes` for a missing convention in a docstring, a predicate
-  with no use, a prerequisite to build in the pull request, or an
-  assumption that narrows the claim.
+  with no use, a prerequisite to build in the pull request, an
+  assumption that narrows the claim, an entry that *Differences from the
+  plan and its sources* asks for and that is missing, or an entry of kind
+  `difference` or `reported error` that says something untrue.
 - Approve only once you have tried to break every new statement and
   definition and failed.
