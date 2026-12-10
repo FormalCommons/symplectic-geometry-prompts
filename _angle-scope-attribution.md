@@ -50,8 +50,9 @@ the setup files.
 - **Designs.** For a pull request that adds or changes `DESIGN.md`, check
   that every milestone of the page has a part, and that the parts can be
   built in the order given from what exists. For a part's design, check that
-  it fits the overview, states its milestones as the atlas, or `ERRATA.md`,
-  does, and lists the issues to split its part into.
+  it fits the overview, states its milestones as the atlas does, up to a
+  convention that `ERRATA.md` records, or as an entry of kind `error` there
+  corrects them, and lists the issues to split its part into.
   If it changes which parts or issues build on which, so that an open
   issue needs a blocker added or removed, check that an open issue asks
   for each such change and waits for this pull request's issue, if it has

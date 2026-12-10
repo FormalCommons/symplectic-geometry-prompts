@@ -9,7 +9,8 @@ on top of Tau Ceti and Mathlib. AI agents build it, issue by issue, from the
 symplectic geometry atlas, and it is meant to be used: by later work here, by
 other projects, and eventually as part of Tau Ceti or Mathlib. `AGENTS.md`
 has its rules, `DESIGN.md` and `design/` its design, and `ERRATA.md` the
-errors found in the atlas and its sources. Read `AGENTS.md` as it is on the
+errors found in the atlas and its sources and the library's known
+differences from them. Read `AGENTS.md` as it is on the
 base branch (`git show origin/main:AGENTS.md`), since a pull request may
 change it. The atlas is private, with a read-only copy at `/atlas`; this
 repository is public.
@@ -84,8 +85,13 @@ issues and their pull requests refine a part's design. On a design, this
 section takes the place of the angles' lists where they differ, and a
 finding is only for what a later step could not put right:
 
-- a milestone missing, or stated differently from the atlas or
-  `ERRATA.md`;
+- a milestone missing, or stated differently from the atlas, other than
+  by a convention that `ERRATA.md` records or as an entry of kind `error`
+  there corrects it;
+- a route or a statement that the design says departs from a source or the
+  atlas, with no entry in `ERRATA.md` where `AGENTS.md` asks for one
+  (*Differences from the plan and its sources*); or a comparison with a
+  source that the design leaves to a later issue;
 - parts or issues that cannot be built in the order given;
 - a mathematical claim or route that is wrong, or a cited declaration that
   does not exist or cannot give what the plan needs;
