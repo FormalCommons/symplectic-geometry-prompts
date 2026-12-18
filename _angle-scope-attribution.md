@@ -8,7 +8,8 @@ repository? This angle may `block`.
 ### Scope
 
 The atlas is the plan, as `AGENTS.md` says. The work toward it is a tree of
-issues, one root issue per atlas page, together with `DESIGN.md` and the
+issues under root issues, each for a page of the plan or for a list of
+its items, together with `DESIGN.md` and the
 parts' designs under `design/`. A pull request does its issue: its
 description ends with `Closes #…`, or with `Part of #…` if it only adds an
 unresolved entry to `ERRATA.md`. An open issue without the `proposed` label
@@ -48,11 +49,11 @@ the setup files.
   opened by `github-actions[bot]`) or to an issue a person in the project
   opened. CI checks how a move changes them, not who may.
 - **Designs.** For a pull request that adds or changes `DESIGN.md`, check
-  that every milestone of the page has a part, and that the parts can be
-  built in the order given from what exists. For a part's design, check that
-  it fits the overview, states its milestones as the atlas does, up to a
-  convention that `ERRATA.md` records, or as an entry of kind `error` there
-  corrects them, and lists the issues to split its part into.
+  that every milestone that its issue covers has a part, and that the parts
+  can be built in the order given from what exists. For a part's design,
+  check that it fits the overview, states its milestones as the atlas does,
+  up to a convention that `ERRATA.md` records, or as an entry of kind
+  `error` there corrects them, and lists the issues to split its part into.
   If it changes which parts or issues build on which, so that an open
   issue needs a blocker added or removed, check that an open issue asks
   for each such change and waits for this pull request's issue, if it has
@@ -61,9 +62,10 @@ the setup files.
 ### Attribution
 
 - Credit the sources the work follows: the book or paper, such as
-  McDuff–Salamon, in the module docstring's references, with the atlas's
-  `references.bib` as the guide to what to cite; and any formalization it
-  copies or closely adapts, such as a Mathlib or Tau Ceti pull request.
+  McDuff–Salamon, in the module docstring's references, with the
+  `references` of the plan's items as the guide to what to cite; and any
+  formalization it copies or closely adapts, such as a Mathlib or Tau Ceti
+  pull request.
 - Watch for laundering: following an identifiable source's order of results,
   notation or proof plan is enough to need credit, even with no text copied.
 - Do not rely on the description to name what was adapted. For each new
@@ -108,13 +110,14 @@ the setup files.
 The atlas is private and this repository public, so nothing the pull request
 adds may copy the atlas's text: not the code, docstrings, comments, the
 description or an `ERRATA.md` entry. Mathematics stated in Lean,
-explanations in the author's own words, a milestone's name, a Lean
+explanations in the author's own words, an item's title, a Lean
 declaration's name, a formula and a citation of a published source are not
 copies. To check, take runs of about eight consecutive words from the pull
 request's prose, in plain words with formulas left out, and search all of
 `/atlas` for them (`grep -rF`); read closely any passage that follows the
-atlas sentence by sentence. Report a copy by file and line on both sides,
-without quoting it. Commit messages cannot be changed without rewriting
+atlas sentence by sentence. The plan quotes the library in places: text
+that the library had before the pull request is not a copy. Report a copy
+by file and line on both sides, without quoting it. Commit messages cannot be changed without rewriting
 history, and the merge uses the pull request's title and description, so a
 copy there is a note for the maintainer in your summary, not a finding.
 

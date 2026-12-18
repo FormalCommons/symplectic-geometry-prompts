@@ -1,20 +1,21 @@
 {{/* The reviewer's four angles (review.md), in short, for authors to check before they push. */ -}}
 - **Correct.** Each statement and definition says what it should: its
   quantifiers and edge cases (dimension zero, odd dimension, a degenerate
-  form), the sign conventions of the atlas page it serves; no hypothesis
+  form), the sign conventions of the plan; no hypothesis
   that is the claim's content, no placeholder, no new predicate without a
   theorem that uses it or an example. A milestone has the atlas's
   hypotheses and conclusion, under the library's conventions, or
   `ERRATA.md` records the error as `AGENTS.md` says. `ERRATA.md` also has
   each entry that `AGENTS.md` asks for in *Differences from the plan and
   its sources*, and a docstring that credits a result of a source says how
-  the theorem differs from it. If you add a milestone's theorem or change
-  its statement, the description says in which copy you read each result
-  that the atlas cites, or the source's key is under **Sources not read**
-  in `ERRATA.md`. Main theorems use only the standard axioms.
+  the theorem differs from it. If you add a milestone's theorem or
+  definition or change its statement, the description says in which copy
+  you read each result that the atlas cites, or the source's key is under
+  **Sources not read** in `ERRATA.md`. Main theorems use only the standard
+  axioms.
 - **Not a duplicate.** You searched Mathlib, Tau Ceti and this library for
   each new declaration and for the steps of each long proof, including the
-  declarations that the atlas page's correspondence list names, and the
+  declarations that the plan's items name in their correspondence, and the
   open pull requests. No thin wrapper restates what exists. Search again
   on that diff, Tau Ceti as hard as Mathlib, since most duplicates that
   reviews find are steps proved inline: for each new lemma, `private` ones
@@ -85,8 +86,8 @@
   statement or a proof. It keeps what Tau Ceti's file says of where those
   declarations come from. Tau Ceti's license requires this, and CI checks
   only the header's form. No prose copies the atlas's text: not in code,
-  comments, the description or commit messages. A milestone's
-  name, a Lean declaration's name, a formula and a citation of a published
+  comments, the description or commit messages. An item's
+  title, a Lean declaration's name, a formula and a citation of a published
   source are not copies. Write what you post in your own words from the
   start: a posted description is public at once. Run the atlas check
   below before you push or post, and reword each passage it finds that
@@ -130,7 +131,10 @@
 
 The atlas check searches `/atlas` for every run of eight words, ignoring
 case and punctuation, in the files the branch changes, its commit messages
-and the description. Save the description you will post as
+and the description. It leaves out the runs that the changed files
+already have on `origin/main`: the plan quotes the library in places, and
+those are not yours. An item's title may show in what it prints. Save the
+description you will post as
 `/tmp/description.md` (in a fix or continue job, start from the pull
 request's current one, from `gh pr view <number> --json body -q .body`),
 and post
@@ -140,22 +144,30 @@ that file (`gh pr create --body-file /tmp/description.md`, or
 ```
 git log --format=%B origin/main..HEAD > /tmp/commits.txt
 node - $(git diff --name-only --diff-filter=d origin/main...) /tmp/commits.txt /tmp/description.md <<'EOF'
-const fs = require("fs"), path = require("path");
+const fs = require("fs"), path = require("path"), { execFileSync } = require("child_process");
 const words = t => t.toLowerCase().match(/[a-z]+/g) || [];
 const walk = d => fs.readdirSync(d, { withFileTypes: true }).flatMap(e =>
   e.isDirectory() ? walk(path.join(d, e.name)) : [path.join(d, e.name)]);
 const atlas = new Set();
-for (const f of walk("/atlas").filter(f => /\.(md|bib|tex)$/.test(f))) {
+for (const f of walk("/atlas").filter(f => /\.md$/.test(f))) {
   const w = words(fs.readFileSync(f, "utf8"));
   for (let i = 0; i + 8 <= w.length; i++) atlas.add(w.slice(i, i + 8).join(" "));
 }
+const had = new Set(), git = (...a) => execFileSync("git", a,
+  { encoding: "utf8", maxBuffer: 1 << 28, stdio: ["ignore", "pipe", "ignore"] });
+for (const p of git("diff", "--name-only", "--no-renames", "origin/main...").split("\n")) {
+  let b = [];
+  try { b = words(git("show", `origin/main:${p}`)); } catch {}
+  for (let i = 0; i + 8 <= b.length; i++) had.add(b.slice(i, i + 8).join(" "));
+}
+const copied = r => atlas.has(r) && !had.has(r);
 for (const p of process.argv.slice(2)) {
   const w = [], line = [];
   fs.readFileSync(p, "utf8").split("\n").forEach((l, n) =>
     words(l).forEach(x => { w.push(x); line.push(n + 1); }));
   for (let i = 0; i + 8 <= w.length; ) {
     let j = i;
-    while (j + 8 <= w.length && atlas.has(w.slice(j, j + 8).join(" "))) j++;
+    while (j + 8 <= w.length && copied(w.slice(j, j + 8).join(" "))) j++;
     if (j > i) { console.log(`${p}:${line[i]}: ${w.slice(i, j + 7).join(" ")}`); i = j; }
     else i++;
   }

@@ -255,7 +255,7 @@ Rules:
   comments with notes for later steps, and the `needs-human` label above.
 - Never quote the atlas, in the review, an issue or a comment: this
   repository is public. Cite the file and line under `/atlas`, and the
-  milestone's name.
+  item's tag and title.
 - Leave nothing running when you finish. Run commands in the foreground
   where you can; if you start one in the background, wait for it or stop
   it before you finish, since this job does not end while a command it
