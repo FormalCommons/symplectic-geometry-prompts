@@ -86,8 +86,8 @@
   statement or a proof. It keeps what Tau Ceti's file says of where those
   declarations come from. Tau Ceti's license requires this, and CI checks
   only the header's form. No prose copies the atlas's text: not in code,
-  comments, the description or commit messages. A milestone's
-  name, a Lean declaration's name, a formula and a citation of a published
+  comments, the description or commit messages. An item's
+  title, a Lean declaration's name, a formula and a citation of a published
   source are not copies. Write what you post in your own words from the
   start: a posted description is public at once. Run the atlas check
   below before you push or post, and reword each passage it finds that
@@ -131,9 +131,10 @@
 
 The atlas check searches `/atlas` for every run of eight words, ignoring
 case and punctuation, in the files the branch changes, its commit messages
-and the description. It leaves out the runs that a file already has on
-`origin/main`: the plan quotes the library in places, and those are not
-yours. Save the description you will post as
+and the description. It leaves out the runs that the changed files
+already have on `origin/main`: the plan quotes the library in places, and
+those are not yours. An item's title may show in what it prints. Save the
+description you will post as
 `/tmp/description.md` (in a fix or continue job, start from the pull
 request's current one, from `gh pr view <number> --json body -q .body`),
 and post
@@ -152,15 +153,15 @@ for (const f of walk("/atlas").filter(f => /\.md$/.test(f))) {
   const w = words(fs.readFileSync(f, "utf8"));
   for (let i = 0; i + 8 <= w.length; i++) atlas.add(w.slice(i, i + 8).join(" "));
 }
-for (const p of process.argv.slice(2)) {
-  let before = "";
-  try {
-    before = execFileSync("git", ["show", `origin/main:${p}`],
-      { encoding: "utf8", maxBuffer: 1 << 28, stdio: ["ignore", "pipe", "ignore"] });
-  } catch {}
-  const b = words(before), had = new Set();
+const had = new Set(), git = (...a) => execFileSync("git", a,
+  { encoding: "utf8", maxBuffer: 1 << 28, stdio: ["ignore", "pipe", "ignore"] });
+for (const p of git("diff", "--name-only", "--no-renames", "origin/main...").split("\n")) {
+  let b = [];
+  try { b = words(git("show", `origin/main:${p}`)); } catch {}
   for (let i = 0; i + 8 <= b.length; i++) had.add(b.slice(i, i + 8).join(" "));
-  const copied = r => atlas.has(r) && !had.has(r);
+}
+const copied = r => atlas.has(r) && !had.has(r);
+for (const p of process.argv.slice(2)) {
   const w = [], line = [];
   fs.readFileSync(p, "utf8").split("\n").forEach((l, n) =>
     words(l).forEach(x => { w.push(x); line.push(n + 1); }));

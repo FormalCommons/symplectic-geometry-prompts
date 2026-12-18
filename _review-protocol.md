@@ -74,7 +74,7 @@ the pull request and list them all.
   whole pull request), the problem, a concrete fix, and the evidence.
 - Never quote the atlas, in a finding or anywhere else: your findings end up
   in a public review. Cite the file and line under `/atlas`, and the
-  milestone's name.
+  item's tag and title.
 
 ### Designs
 
