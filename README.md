@@ -37,8 +37,8 @@ duplication; scope, attribution and the private atlas; library quality.
 It checks their findings and posts one review. The protocol and the angles
 are adapted from the rubrics of
 [TauCetiReview](https://github.com/TauCetiProject/TauCetiReview/tree/60472b7/rubrics)
-(Apache 2.0) for a library built from the atlas: the plan is the atlas page,
-`DESIGN.md` and the issues instead of Tau Ceti's roadmaps, reuse searches
+(Apache 2.0) for a library built from the atlas: the plan is the atlas's
+items, `DESIGN.md` and the issues instead of Tau Ceti's roadmaps, reuse searches
 Tau Ceti as well as Mathlib, and the atlas's text must stay out of the
 public repository. A blocking finding becomes a request for changes; when a
 prerequisite must come first, the reviewer opens an issue for it, and the

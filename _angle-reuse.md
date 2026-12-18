@@ -11,11 +11,11 @@ a `block`; every other kind of duplication below is `request changes`.
 Mathlib's sources are under `.lake/packages/mathlib/Mathlib`, Tau Ceti's under
 `.lake/packages/TauCeti/TauCeti`, this library's under `SymplecticGeometry/`.
 Tau Ceti already has much linear algebra and geometry; search it as hard as
-Mathlib. The atlas page that the pull request serves, under `/atlas/atlas/`,
-has a correspondence list that names existing Mathlib and Tau Ceti
-declarations: check those that touch the pull request. Open pull requests
-(`gh pr list`) with the same material are worth a note in your summary, not
-a finding.
+Mathlib. The plan's items that the pull request serves, under
+`/atlas/items/`, name existing Mathlib and Tau Ceti declarations where they
+give a correspondence: check those that touch the pull request. Open pull
+requests (`gh pr list`) with the same material are worth a note in your
+summary, not a finding.
 
 ### Searches to run
 

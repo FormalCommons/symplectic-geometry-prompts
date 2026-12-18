@@ -18,15 +18,18 @@ tried and failed.
   statement is over a general field (alternating and skew-symmetric differ
   there).
 - **Signs and conventions.** Symplectic geometry has competing conventions,
-  and the atlas page records the source's, the library's and where they
-  differ, in its conventions section. Mathlib, Tau Ceti and the design may
-  fix a convention that differs from the source's. Check that the statement
+  and the plan records the source's, the library's and where they differ,
+  in its items on conventions. Mathlib, Tau Ceti and the design may fix a
+  convention that differs from the source's. Check that the statement
   is right under the convention the library uses, that a translation from
   the source's convention is right, and that the docstring names the
   convention where it matters.
-- **Milestones.** For a theorem whose docstring names a milestone, read that
-  milestone on the atlas page. The theorem has its hypotheses and its
-  conclusion, in its generality or more, up to the conventions above. If it
+- **Milestones.** For a theorem or a definition whose docstring names a
+  milestone, read that milestone in the plan: where the line names a
+  statement `TAG@n`, the released text, `/atlas/revisions/TAG@n.md`, and
+  check that it is the release that the pull request's issue, or the issue
+  that one was split from, lists. The declaration has its hypotheses and
+  its conclusion, in its generality or more, up to the conventions above. If it
   is weaker or different, `ERRATA.md` must record the error as `AGENTS.md`
   says, with a counterexample for each change, unless the atlas already
   notes it; check that the error is real. One case is not a weaker
@@ -38,10 +41,11 @@ tried and failed.
   that `AGENTS.md` asks for in *Differences from the plan and its sources*,
   of kind `difference` or `reported error`; and where a docstring credits
   a result of a source from which the theorem differs, it says how. Where
-  the pull request adds a milestone's theorem or changes its statement, or
-  a design states one, the description says in which copy each result that
-  the atlas cites was read: read it there yourself and compare. A source is
-  under **Sources not read** in `ERRATA.md` only as `AGENTS.md` says there.
+  the pull request adds a milestone's theorem or definition or changes its
+  statement, or a design states one, the description says in which copy
+  each result that the atlas cites was read: read it there yourself and
+  compare. A source is under **Sources not read** in `ERRATA.md` only as
+  `AGENTS.md` says there.
 - **Content moved into hypotheses.** Hypotheses too weak for the claim, or a
   hypothesis that is the claim's real content; a new structure that turns
   later theorems into assumptions instead of consequences.
