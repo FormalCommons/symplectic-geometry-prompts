@@ -84,7 +84,15 @@ sure the work builds and passes the checks that `AGENTS.md` describes. If
 you disagree with a review comment, do not change the code for it; answer
 it and say why. If part of the fix belongs in a separate change, create an
 issue for it with `gh issue create --label proposed`.
-
+{{if not .First}}
+This job is stopped at {{.Deadline}}; `date -u` gives the time now, and
+nothing survives it but what you pushed. When a fix takes several repairs,
+commit and push each one as soon as it builds. If you cannot finish, push
+what you have about ten minutes before that time, even though the build
+fails: run the atlas check below first, and say in your comment what
+remains. The failed checks bring the next fix job, which goes on from your
+push.
+{{end}}
 A fix that changes only the pull request's description or its title, that
 only creates an issue, or that answers a finding only by a reply, makes no
 new commit, and the review stays as it was. So after such a fix, push an
