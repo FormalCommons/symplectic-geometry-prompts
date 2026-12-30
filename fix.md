@@ -86,12 +86,14 @@ it and say why. If part of the fix belongs in a separate change, create an
 issue for it with `gh issue create --label proposed`.
 {{if not .First}}
 This job is stopped at {{.Deadline}}; `date -u` gives the time now, and
-nothing survives it but what you pushed. When a fix takes several repairs,
-commit and push each one as soon as it builds. If you cannot finish, push
-what you have about ten minutes before that time, even though the build
-fails: run the atlas check below first, and say in your comment what
-remains. The failed checks bring the next fix job, which goes on from your
-push.
+nothing survives it but what you pushed. When a fix is long, commit and
+push each repair as soon as it builds, running the atlas check below
+before each push; the review of your fix further down is for your last
+push. A full build takes many minutes: start none that would end less than
+ten minutes before that time. If you cannot finish, push what you have by
+then, even though the build fails, and say in your comment what remains.
+Failed checks bring the next fix job, which goes on from your push; if the
+push builds, a review comes first and reads your comment.
 {{end}}
 A fix that changes only the pull request's description or its title, that
 only creates an issue, or that answers a finding only by a reply, makes no
